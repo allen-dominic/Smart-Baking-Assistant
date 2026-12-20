@@ -1,0 +1,159 @@
+/* Theme tokens & shared shimmer skeleton for About page */
+#about-project,
+#about-team {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+    border: 1px solid rgb(112 75 45 / 17%);
+    border-radius: 16px;
+    background: rgb(255 251 241 / 56%);
+    box-shadow: 0 5px 18px rgb(87 57 31 / 6%);
+}
+
+#about-project {
+    margin-bottom: 24px;
+}
+
+#about-project h1,
+#about-team h2 {
+    margin-top: 0;
+    color: #563c2c;
+}
+
+#about-project h1 {
+    margin-bottom: 18px;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.1;
+}
+
+#about-project p {
+    max-width: 70ch;
+    margin-bottom: 0;
+    font-size: 1.2rem;
+    line-height: 1.7;
+    color: #704b2d;
+}
+
+.team-card p:not(.team-role) {
+    color: #704b2d;
+    line-height: 1.6;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.team-card {
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid rgb(112 75 45 / 12%);
+    border-radius: 12px;
+    background: rgb(255 255 255 / 54%);
+    text-align: center;
+}
+
+.team-card img,
+.team-photo-placeholder {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* Smooth fade-in once a team photo finishes loading */
+.team-card img {
+    opacity: 0;
+    transition: opacity 350ms ease-in-out;
+}
+
+.team-card img.is-loaded {
+    opacity: 1;
+}
+
+/* Glimmer skeleton placeholder for unloaded team photos */
+.team-photo-placeholder,
+.skeleton-shimmer,
+.team-skeleton-line {
+    position: relative;
+    overflow: hidden;
+    background-color: #f4e8d4;
+}
+
+.team-photo-placeholder {
+    background-color: #edd9be;
+}
+
+.team-photo-placeholder::after,
+.skeleton-shimmer::after,
+.team-skeleton-line::after {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    transform: translateX(-100%);
+    background-image: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0,
+        rgba(255, 255, 255, 0.3) 20%,
+        rgba(255, 255, 255, 0.7) 60%,
+        rgba(255, 255, 255, 0)
+    );
+    animation: shimmer 1.6s infinite;
+    content: "";
+}
+
+/* Optional text skeleton bars if card copy is also loading */
+.team-skeleton-line {
+    height: 10px;
+    margin: 10px auto 0;
+    border-radius: 7px;
+}
+
+.team-skeleton-line--title {
+    width: 65%;
+    height: 14px;
+    margin-top: 14px;
+}
+
+.team-skeleton-line--short {
+    width: 48%;
+}
+
+@keyframes shimmer {
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+.team-card h3 {
+    margin: 12px 0 6px;
+    color: #563c2c;
+}
+
+.team-role {
+    margin: 0 0 8px;
+    font-weight: 600;
+    color: #9a704e;
+}
+
+/* Stack the cards on smaller screens so five side by side doesn't get cramped */
+@media (max-width: 900px) {
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    #about-project,
+    #about-team {
+        padding: 18px;
+    }
+
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+}

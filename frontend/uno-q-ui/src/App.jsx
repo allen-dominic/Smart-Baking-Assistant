@@ -1,23 +1,28 @@
+
 import { useEffect, useState } from "react";
-import RecipePage from "./RecipePage";
-import LoginPage from "./pages/LoginPage";
+import RecipePage from "./pages/RecipePage";
+import { HashRouter, Routes, Route, Link } from "react-router-dom";
+import DashboardPage from "./pages/DashboardPage";
+import AboutPage from "./pages/AboutPage";
+import ContactPage from "./pages/ContactPage";
+import ProfilePage from "./pages/ProfilePage";
 
 export default function App() {
   const [sensor, setSensor] = useState(null);
   const [ledOn, setLedOn] = useState(false);
   const [status, setStatus] = useState("connecting...");
-  // keeps track of which page is being shown
-const [currentPage, setCurrentPage] = useState("recipes");
 
   useEffect(() => {
     const proto = location.protocol === "https:" ? "wss" : "ws";
     const ws = new WebSocket(`${proto}://${location.host}/ws`);
+
     ws.onopen = () => setStatus("connected");
     ws.onclose = () => setStatus("disconnected");
     ws.onmessage = (e) => {
       const msg = JSON.parse(e.data);
       if (msg.type === "sensor") setSensor(msg.value);
     };
+
     return () => ws.close();
   }, []);
 
@@ -32,9 +37,8 @@ const [currentPage, setCurrentPage] = useState("recipes");
   };
 
   
-return (
+/*return (
   <div>
-    {/* buttons to switch between the recipe page and UNO Q test */}
     <nav style={{
       display: "flex",
       justifyContent: "center",
@@ -73,5 +77,49 @@ return (
     )}
   </div>
 );
+*/
+  
+  const HardwarePage = () => (
+    <main style={{ padding: 24, fontFamily: "sans-serif" }}>
+      <h1>UNO Q Link Test</h1>
+      <p>WebSocket: {status}</p>
+      <p>
+        Sensor (A0): <strong>{sensor ?? "waiting..."}</strong>
+      </p>
+      <button onClick={toggleLed}>
+        LED: {ledOn ? "ON" : "OFF"}
+      </button>
+    </main>
+  );
 
+  return (
+    <HashRouter>
+      <nav style={{
+        display: "flex",
+        justifyContent: "center",
+        flexWrap: "wrap",
+        gap: "12px",
+        padding: "12px",
+        background: "#f3f1eb"
+      }}>
+        <Link to="/">Dashboard</Link>
+        <Link to="/recipes">Recipes</Link>
+        <Link to="/about">About</Link>
+        <Link to="/contact">Contact</Link>
+        <Link to="/hardware">UNO Q Test</Link>
+      </nav>
+        <main style={{ padding: 24, fontFamily: "sans-serif" }}>
+        
+          <Routes>
+          <Route path="/" element={<DashboardPage />} />
+          <Route path="/recipes" element={<RecipePage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/hardware" element={<HardwarePage />} />
+          <Route path="/profile" element={<ProfilePage />} />
+        </Routes>
+  
+        </main>
+    </HashRouter>
+  );
 }
