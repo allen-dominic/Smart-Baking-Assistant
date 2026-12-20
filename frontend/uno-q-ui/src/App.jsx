@@ -36,6 +36,49 @@ export default function App() {
     if (res.ok) setLedOn(next);
   };
 
+  
+/*return (
+  <div>
+    <nav style={{
+      display: "flex",
+      justifyContent: "center",
+      gap: "12px",
+      padding: "12px",
+      background: "#f3f1eb"
+    }}>
+      <button onClick={() => setCurrentPage("recipes")}>
+        Recipes
+      </button>
+
+      <button onClick={() => setCurrentPage("hardware")}>
+        UNO Q Test
+
+      </button>
+            <button onClick={() => setCurrentPage("login")}>
+        Log In
+      </button>
+    </nav>
+
+       {currentPage === "recipes" && <RecipePage />}
+
+    {currentPage === "login" && <LoginPage />}
+
+    {currentPage === "hardware" && (
+      <main style={{ padding: 24, fontFamily: "sans-serif" }}>
+        <h1>UNO Q Link Test</h1>
+        <p>WebSocket: {status}</p>
+        <p>
+          Sensor (A0): <strong>{sensor ?? "waiting..."}</strong>
+        </p>
+        <button onClick={toggleLed}>
+          LED: {ledOn ? "ON" : "OFF"}
+        </button>
+      </main>
+    )}
+  </div>
+);
+*/
+  
   const HardwarePage = () => (
     <main style={{ padding: 24, fontFamily: "sans-serif" }}>
       <h1>UNO Q Link Test</h1>
